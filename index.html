@@ -120,6 +120,21 @@ footer.site .brand{font-size:.98rem}
 footer.site p{font-size:.9rem;color:var(--muted)}
 footer.site a.staff{color:var(--link);font-weight:700}
 
+.notices{display:grid;gap:22px}
+.nfilter{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.nfilter label{font:800 .72rem/1 var(--f-body);letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+.nfilter select{min-height:46px;padding:0 40px 0 18px;border:0;border-radius:999px;font:700 1rem var(--f-body);color:var(--ink);background:var(--surface);max-width:100%;
+  box-shadow:inset 4px 4px 8px var(--in-d),inset -4px -4px 8px var(--in-l)}
+.nlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;margin:0;padding:0;list-style:none}
+.note{padding:22px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.note .meta{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.note .kind{font:800 .72rem/1 var(--f-body);letter-spacing:.12em;text-transform:uppercase;padding:7px 12px;border-radius:999px;background:var(--t-sun);color:var(--ink)}
+.note.hw .kind{background:var(--t-sky)}
+.note time{font-size:.85rem;color:var(--muted);font-weight:700}
+.note .cls{font:600 1.05rem var(--f-head)}
+.note .body{white-space:pre-wrap;overflow-wrap:anywhere;font-size:1.02rem}
+.note .body.ur{font-family:'Noto Nastaliq Urdu','Nunito',system-ui,serif;line-height:2.2;font-size:1.08rem}
+.nstate{padding:22px 26px;color:var(--muted);font-weight:700}
 @media (max-width:760px){
   .hero{grid-template-columns:1fr;padding-block:24px 36px}
   .crest{order:-1;width:min(66%,250px);justify-self:start}
@@ -129,14 +144,14 @@ footer.site a.staff{color:var(--link);font-weight:700}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 </style>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap">
 
 </head>
 <body>
 <header class="site">
   <div class="wrap bar clay">
     <a class="brand" href="#top" aria-label="The Best Future School and College, home"><img src="logo.webp" width="42" height="42" alt=""><span>The Best Future<br>School &amp; College</span></a>
-    <nav class="menu" aria-label="Main"><a href="#about">About</a><a href="#classes">Classes</a><a href="#contact">Contact</a></nav>
+    <nav class="menu" aria-label="Main"><a href="#about">About</a><a href="#notices">Notices</a><a href="#classes">Classes</a><a href="#contact">Contact</a></nav>
   </div>
 </header>
 
@@ -166,6 +181,15 @@ footer.site a.staff{color:var(--link);font-weight:700}
         <li><span>Number of classes</span><b>12</b></li>
         <li><span>Motto</span><b>Knowledge is power</b></li>
       </ul>
+    </div>
+  </section>
+
+  <section class="wrap band" id="notices" style="padding-top:8px">
+    <div class="section-head"><div class="eyebrow">Notices</div><h2>Notices and homework</h2></div>
+    <div class="notices">
+      <div class="nfilter"><label for="nsel">Show</label><select id="nsel" aria-label="Filter notices"><option value="all">All notices</option></select></div>
+      <div id="nstate" class="nstate clay" role="status">Loading notices...</div>
+      <ul class="nlist" id="nlist"></ul>
     </div>
   </section>
 
@@ -223,6 +247,46 @@ var SITE={phone:'+92 315 5094717',whatsapp:'+92 315 5094717',email:'',hours:''};
   if(SITE.email)row('Email',SITE.email,'mailto:'+SITE.email);
   if(SITE.hours)row('School hours',SITE.hours);
   if(!n){var li=document.createElement('li');li.className='soon';li.textContent='Phone, WhatsApp and email will be added here soon.';box.appendChild(li)}
+})();
+/* Notices and homework: the school office chooses what appears here. */
+(function(){
+  var URL_='https://gdupdzwbkrduptundhxt.supabase.co/rest/v1/rpc/public_notices';
+  var KEY='sb_publishable_wnoIdS2vKD-62aOEv2Eu9Q_T1qKlPfO';
+  var all=[],sel=document.getElementById('nsel'),list=document.getElementById('nlist'),st=document.getElementById('nstate');
+  var ORDER=['Play Group','Nursery'];for(var i=1;i<=10;i++)ORDER.push('Class '+i);
+  function state(t){st.textContent=t;st.hidden=!t}
+  function fmt(d){try{return new Date(d+'T00:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}catch(e){return d}}
+  function render(){
+    var f=sel.value;
+    var rows=all.filter(function(n){return f==='all'||(f==='school'?!n.class_name:n.class_name===f)});
+    list.textContent='';
+    if(!rows.length){state(all.length?'No notices for this choice.':'No notices at the moment.');return}
+    state('');
+    rows.forEach(function(n){
+      var li=document.createElement('li');li.className='note clay'+(n.kind==='homework'?' hw':'');
+      var meta=document.createElement('div');meta.className='meta';
+      var k=document.createElement('span');k.className='kind';k.textContent=n.kind==='homework'?'Homework':'Notice';
+      var t=document.createElement('time');t.dateTime=n.day;t.textContent=fmt(n.day);
+      meta.appendChild(k);meta.appendChild(t);li.appendChild(meta);
+      var c=document.createElement('div');c.className='cls';c.textContent=n.class_name||'Whole school';li.appendChild(c);
+      var b=document.createElement('div');b.className='body';b.setAttribute('dir','auto');b.textContent=n.body;
+      if(/[\u0600-\u06FF]/.test(n.body))b.className+=' ur';
+      li.appendChild(b);list.appendChild(li);
+    });
+  }
+  function filters(){
+    var names={},school=false;all.forEach(function(n){if(n.class_name)names[n.class_name]=1;else school=true});
+    sel.textContent='';
+    function opt(v,t){var o=document.createElement('option');o.value=v;o.textContent=t;sel.appendChild(o)}
+    opt('all','All notices');if(school)opt('school','Whole school');
+    Object.keys(names).sort(function(a,b){var x=ORDER.indexOf(a),y=ORDER.indexOf(b);return (x<0?99:x)-(y<0?99:y)}).forEach(function(c){opt(c,c)});
+  }
+  sel.addEventListener('change',render);
+  var ctl=window.AbortController?new AbortController():null,timer=setTimeout(function(){if(ctl)ctl.abort()},9000);
+  fetch(URL_,{method:'POST',headers:{'apikey':KEY,'Content-Type':'application/json'},body:'{}',signal:ctl?ctl.signal:undefined})
+    .then(function(r){if(!r.ok)throw new Error('http');return r.json()})
+    .then(function(j){clearTimeout(timer);if(!j||!j.ok||!Array.isArray(j.notices))throw new Error('bad');all=j.notices;filters();render()})
+    .catch(function(){clearTimeout(timer);state('Notices are not available right now. Please check again later.')});
 })();
 </script>
 </body>
