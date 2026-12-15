@@ -17,7 +17,7 @@
 <meta property="og:url" content="https://the-best-future-school.github.io/">
 <meta property="og:image" content="https://the-best-future-school.github.io/og-image.png">
 <meta name="twitter:card" content="summary">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"School","name":"The Best Future School & College","alternateName":"The Best Future School","url":"https://the-best-future-school.github.io/","logo":"https://the-best-future-school.github.io/og-image.png","image":"https://the-best-future-school.github.io/og-image.png","description":"The Best Future School & College in Bahara Kau, Islamabad. Classes from Play Group and Nursery to Class 10. Knowledge is power.","telephone":"+923155094717","slogan":"Knowledge is power","address":{"@type":"PostalAddress","addressLocality":"Bahara Kau","addressRegion":"Islamabad","addressCountry":"PK"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"School","name":"The Best Future School & College","alternateName":"The Best Future School","url":"https://the-best-future-school.github.io/","logo":"https://the-best-future-school.github.io/og-image.png","image":"https://the-best-future-school.github.io/og-image.png","description":"The Best Future School & College in Bahara Kau, Islamabad. Classes from Play Group and Nursery to Class 10. Knowledge is power.","telephone":"+923155094717","slogan":"Knowledge is power","email":"thebestfutureschool7@gmail.com","foundingDate":"2014","sameAs":["https://www.facebook.com/The-Best-Future-School-106336545161836"],"address":{"@type":"PostalAddress","streetAddress":"House No 2, Street No 2, Mohallah Usmanabad, near Tandi Toti, Simly Dam Road","addressLocality":"Bahara Kau","addressRegion":"Islamabad","addressCountry":"PK"}}</script>
 <style>
 :root{
   /* Claymorphism: soft pastel ground, puffy rounded surfaces lit from the top left (outer drop shadow plus inner highlight and shade).
@@ -187,6 +187,7 @@ footer.site a.staff{color:var(--link);font-weight:700}
       </div>
       <ul class="facts pressed" aria-label="School at a glance">
         <li><span>Location</span><b>Bahara Kau, Islamabad</b></li>
+        <li><span>Established</span><b>2014</b></li>
         <li><span>Classes</span><b>Play Group to Class 10</b></li>
         <li><span>Number of classes</span><b>12</b></li>
         <li><span>Motto</span><b>Knowledge is power</b></li>
@@ -216,7 +217,7 @@ footer.site a.staff{color:var(--link);font-weight:700}
   <section class="wrap band" id="contact" style="padding-top:8px">
     <div class="section-head"><div class="eyebrow">Contact</div><h2>Visit or get in touch</h2></div>
     <div class="contact clay">
-      <div><h3>Address</h3><ul class="rows"><li><small>School</small><span>The Best Future School &amp; College</span></li><li><small>Area</small><span>Bahara Kau, Islamabad</span></li></ul></div>
+      <div><h3>Address</h3><ul class="rows"><li><small>School</small><span>The Best Future School &amp; College</span></li><li><small>Address</small><span>House No 2, Street No 2, Mohallah Usmanabad, near Tandi Toti, Simly Dam Road, Bahara Kau, Islamabad</span></li></ul></div>
       <div><h3>Call or message</h3><ul class="rows" id="contactRows"></ul></div>
     </div>
   </section>
@@ -232,7 +233,7 @@ footer.site a.staff{color:var(--link);font-weight:700}
 
 <script>
 /* Fill these in to show them in the Contact section. Empty ones stay hidden. */
-var SITE={phone:'+92 315 5094717',whatsapp:'+92 315 5094717',email:'',hours:''};
+var SITE={phone:'+92 315 5094717',whatsapp:'+92 315 5094717',email:'thebestfutureschool7@gmail.com',hours:'',facebook:'https://www.facebook.com/The-Best-Future-School-106336545161836'};
 (function(){
   try{document.getElementById('yr').textContent=new Date().getFullYear()}catch(e){}
   var box=document.getElementById('contactRows'),n=0;
@@ -256,6 +257,7 @@ var SITE={phone:'+92 315 5094717',whatsapp:'+92 315 5094717',email:'',hours:''};
   }
   if(SITE.email)row('Email',SITE.email,'mailto:'+SITE.email);
   if(SITE.hours)row('School hours',SITE.hours);
+  if(SITE.facebook)row('Facebook','Our Facebook page',SITE.facebook);
   if(!n){var li=document.createElement('li');li.className='soon';li.textContent='Phone, WhatsApp and email will be added here soon.';box.appendChild(li)}
 })();
 /* Notices and homework: the school office chooses what appears here. */
